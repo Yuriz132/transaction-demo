@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="收支详情界面设计演示，支持本地编辑和带演示水印的 PNG 导出。">
+  <meta name="description" content="收支详情界面设计演示，支持本地编辑和 PNG 导出。">
   <meta name="theme-color" content="#f4f5f6">
   <title>收支详情 · UI 演示</title>
   <link rel="stylesheet" href="./css/styles.css">
@@ -25,11 +25,6 @@
       </div>
     </div>
   </header>
-
-  <div class="safety-notice" role="note">
-    <strong>仅用于界面设计演示</strong>
-    <span>预览和导出图片始终带有“演示数据 · 非真实交易凭证”标识，不可作为收付款证明。</span>
-  </div>
 
   <main class="workspace">
     <aside class="editor" aria-label="演示数据编辑器">
@@ -128,7 +123,7 @@
 
       <div class="preview-stage" id="previewStage">
         <div class="receipt-viewport" id="receiptViewport">
-          <article class="receipt" id="receipt" aria-label="带演示水印的收支详情界面">
+          <article class="receipt" id="receipt" aria-label="收支详情界面">
             <nav class="receipt-nav" aria-label="演示导航栏">
               <svg class="nav-back" aria-hidden="true" viewBox="0 0 32 32"><path d="m20 5-11 11 11 11"/></svg>
               <h3>收支详情</h3>
@@ -137,8 +132,6 @@
                 <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 6v19m0 0 7-7m-7 7-7-7M9 25v9h22v-9"/></svg>
               </div>
             </nav>
-
-            <div class="demo-strip">演示数据 · 非真实交易凭证</div>
 
             <section class="amount-section">
               <p class="amount income" id="previewAmount">+94.00</p>
@@ -179,12 +172,10 @@
               </div>
             </section>
 
-            <div class="diagonal-watermark" aria-hidden="true">演示数据 · 非真实交易凭证</div>
-            <footer class="receipt-footer">UI DESIGN DEMO · NOT A FINANCIAL DOCUMENT</footer>
           </article>
         </div>
       </div>
-      <p class="preview-caption">导出的 PNG 与当前预览一致，并保留全部演示标识。</p>
+      <p class="preview-caption">导出的 PNG 与当前预览一致。</p>
     </section>
   </main>
 

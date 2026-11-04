@@ -195,18 +195,13 @@ function drawReceipt(context) {
   context.restore();
   drawText(context, "收支详情", 265, 50, { size: 28, weight: 500, align: "center" });
 
-  // 不可移除的演示条
-  context.fillStyle = "#fff2f1";
-  context.fillRect(0, 80, 530, 34);
-  drawText(context, "演示数据 · 非真实交易凭证", 265, 103, { size: 13, weight: 700, align: "center", color: "#a94340" });
-
   // 金额区
   const sign = state.direction === "income" ? "+" : "−";
-  drawText(context, `${sign}${formatMoney(state.amount)}`, 265, 176, {
+  drawText(context, `${sign}${formatMoney(state.amount)}`, 265, 142, {
     size: 50, weight: 700, family: "arial", align: "center",
     color: state.direction === "income" ? "#c8514d" : "#444444"
   });
-  drawText(context, `余额： ${formatMoney(state.balance)}`, 265, 216, { size: 21, weight: 600, align: "center", color: "#888888" });
+  drawText(context, `余额： ${formatMoney(state.balance)}`, 265, 182, { size: 21, weight: 600, align: "center", color: "#888888" });
 
   // 交易信息
   const rows = [
@@ -217,92 +212,77 @@ function drawReceipt(context) {
     ["业务摘要", state.summary || "未填写"]
   ];
   rows.forEach(([label, value], index) => {
-    const baseline = 261 + index * 47;
+    const baseline = 227 + index * 47;
     drawText(context, label, 14, baseline, { color: "#777777" });
     drawText(context, value, 516, baseline, { align: "right", color: index === 4 ? "#5d8793" : "#333333", maxWidth: 370 });
   });
 
-  drawText(context, "交易场所", 14, 505, { color: "#777777" });
+  drawText(context, "交易场所", 14, 471, { color: "#777777" });
   context.save();
   useFont(context, 21);
   const venueLines = wrapLines(context, state.venue || "未填写", 375, 2);
   context.restore();
   venueLines.forEach((line, index) => {
-    drawText(context, line, 516, 496 + index * 26, { align: "right" });
+    drawText(context, line, 516, 462 + index * 26, { align: "right" });
   });
-  drawText(context, "交易金额", 14, 575, { color: "#777777" });
-  drawText(context, formatMoney(state.amount), 516, 575, { align: "right" });
+  drawText(context, "交易金额", 14, 541, { color: "#777777" });
+  drawText(context, formatMoney(state.amount), 516, 541, { align: "right" });
 
-  drawText(context, "查看全部", 250, 639, { size: 22, align: "center", color: "#888888" });
+  drawText(context, "查看全部", 250, 605, { size: 22, align: "center", color: "#888888" });
   context.fillStyle = "#aaaaaa";
-  context.beginPath(); context.moveTo(294, 629); context.lineTo(304, 629); context.lineTo(299, 636); context.closePath(); context.fill();
+  context.beginPath(); context.moveTo(294, 595); context.lineTo(304, 595); context.lineTo(299, 602); context.closePath(); context.fill();
   context.fillStyle = "#f4f4f4";
-  context.fillRect(0, 666, 530, 12);
+  context.fillRect(0, 632, 530, 12);
 
   // 详情设置
-  drawText(context, "详情设置", 21, 724, { size: 25, weight: 500 });
+  drawText(context, "详情设置", 21, 690, { size: 25, weight: 500 });
   context.save();
   context.strokeStyle = "#78959d"; context.lineWidth = 1.5;
-  context.beginPath(); context.arc(127, 716, 10, 0, Math.PI * 2); context.stroke();
+  context.beginPath(); context.arc(127, 682, 10, 0, Math.PI * 2); context.stroke();
   context.restore();
-  drawText(context, "i", 127, 721, { size: 14, weight: 700, family: "arial", align: "center", color: "#78959d" });
+  drawText(context, "i", 127, 687, { size: 14, weight: 700, family: "arial", align: "center", color: "#78959d" });
 
-  drawText(context, "分类", 21, 810, { size: 22, color: "#888888" });
+  drawText(context, "分类", 21, 776, { size: 22, color: "#888888" });
   const categoryText = state.category || "未分类";
   context.save();
   useFont(context, 22);
   const categoryWidth = Math.min(context.measureText(categoryText).width, 150);
   const categoryIconX = 466 - categoryWidth - 40;
   context.strokeStyle = "#bf8989"; context.lineWidth = 1.5;
-  context.strokeRect(categoryIconX, 785, 27, 27); context.strokeRect(categoryIconX + 6, 791, 15, 15);
+  context.strokeRect(categoryIconX, 751, 27, 27); context.strokeRect(categoryIconX + 6, 757, 15, 15);
   context.restore();
-  drawText(context, categoryText, 466, 810, { size: 22, align: "right", color: "#444444", maxWidth: 150 });
-  drawText(context, "›", 500, 812, { size: 32, family: "arial", align: "center", color: "#c6c6c6" });
-  drawLine(context, 21, 833, 509, 833);
+  drawText(context, categoryText, 466, 776, { size: 22, align: "right", color: "#444444", maxWidth: 150 });
+  drawText(context, "›", 500, 778, { size: 32, family: "arial", align: "center", color: "#c6c6c6" });
+  drawLine(context, 21, 799, 509, 799);
 
-  drawText(context, "不计入收支", 21, 895, { size: 22, color: "#888888" });
+  drawText(context, "不计入收支", 21, 861, { size: 22, color: "#888888" });
   context.save();
   const switchX = state.included ? 441 : 465;
   context.fillStyle = state.included ? "#ffffff" : "#fafafa";
   context.strokeStyle = state.included ? "#dbaaa7" : "#e5e5e5";
   if (state.included) context.fillStyle = "#f6e4e3";
-  context.beginPath(); context.roundRect(441, 854, 68, 42, 22); context.fill(); context.stroke();
+  context.beginPath(); context.roundRect(441, 820, 68, 42, 22); context.fill(); context.stroke();
   context.shadowColor = "rgba(0,0,0,0.16)"; context.shadowBlur = 6; context.shadowOffsetY = 2;
   context.fillStyle = "#ffffff";
-  context.beginPath(); context.arc(switchX + 19, 875, 17, 0, Math.PI * 2); context.fill();
+  context.beginPath(); context.arc(switchX + 19, 841, 17, 0, Math.PI * 2); context.fill();
   context.restore();
-  drawLine(context, 21, 918, 509, 918);
+  drawLine(context, 21, 884, 509, 884);
 
-  drawText(context, "备注", 21, 965, { size: 20, color: "#888888" });
-  drawText(context, `${state.note.length}/50`, 68, 965, { size: 13, color: "#aaaaaa" });
+  drawText(context, "备注", 21, 931, { size: 20, color: "#888888" });
+  drawText(context, `${state.note.length}/50`, 68, 931, { size: 13, color: "#aaaaaa" });
   const note = state.note || "点击写备注";
   context.save();
   useFont(context, 20);
   const noteLines = wrapLines(context, note, 330, 2);
   context.restore();
-  noteLines.forEach((line, index) => drawText(context, line, 21, 1004 + index * 27, { size: 20, color: state.note ? "#777777" : "#aaaaaa" }));
+  noteLines.forEach((line, index) => drawText(context, line, 21, 970 + index * 27, { size: 20, color: state.note ? "#777777" : "#aaaaaa" }));
   context.save();
-  context.strokeStyle = "#e2e2e2"; context.setLineDash([4, 3]); context.strokeRect(437, 982, 66, 66);
+  context.strokeStyle = "#e2e2e2"; context.setLineDash([4, 3]); context.strokeRect(437, 948, 66, 66);
   context.setLineDash([]); context.strokeStyle = "#999999"; context.lineWidth = 3;
-  context.strokeRect(449, 1002, 42, 28);
-  context.beginPath(); context.moveTo(457, 1002); context.lineTo(461, 995); context.lineTo(475, 995); context.lineTo(479, 1002); context.stroke();
-  context.beginPath(); context.arc(470, 1016, 8, 0, Math.PI * 2); context.stroke();
+  context.strokeRect(449, 968, 42, 28);
+  context.beginPath(); context.moveTo(457, 968); context.lineTo(461, 961); context.lineTo(475, 961); context.lineTo(479, 968); context.stroke();
+  context.beginPath(); context.arc(470, 982, 8, 0, Math.PI * 2); context.stroke();
   context.restore();
-
-  // 中央斜向水印与底部声明会同时出现在 PNG 中。
-  context.save();
-  context.translate(265, 425);
-  context.rotate(-23 * Math.PI / 180);
-  context.strokeStyle = "rgba(180, 66, 62, 0.23)";
-  context.lineWidth = 2;
-  drawLine(context, -230, -22, 230, -22, "rgba(180, 66, 62, 0.23)", 2);
-  drawLine(context, -230, 26, 230, 26, "rgba(180, 66, 62, 0.23)", 2);
-  drawText(context, "演示数据 · 非真实交易凭证", 0, 12, { size: 26, weight: 800, align: "center", color: "rgba(180, 66, 62, 0.25)" });
-  context.restore();
-
-  context.fillStyle = "#fff2f1";
-  context.fillRect(0, 1048, 530, 32);
-  drawText(context, "UI DESIGN DEMO · NOT A FINANCIAL DOCUMENT", 265, 1069, { size: 11, weight: 700, family: "arial", align: "center", color: "#a94340" });
 }
 
 function safeFileTime(value) {
@@ -329,7 +309,7 @@ async function exportPng() {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("PNG 已导出，图片包含演示水印");
+    showToast("PNG 已导出");
   } catch (error) {
     console.error(error);
     showToast(`导出失败：${error.message}`, true);
