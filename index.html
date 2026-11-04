@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="收支详情界面设计演示，支持本地编辑和带演示水印的 PNG 导出。">
+  <meta name="theme-color" content="#f4f5f6">
+  <title>收支详情 · UI 演示</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">INTERFACE DEMO</p>
+        <h1>收支详情 <span>UI 演示</span></h1>
+      </div>
+      <div class="header-actions">
+        <button class="button button-secondary" id="resetButton" type="button">重置数据</button>
+        <button class="button button-primary" id="exportButton" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>
+          <span>导出 PNG</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="safety-notice" role="note">
+    <strong>仅用于界面设计演示</strong>
+    <span>预览和导出图片始终带有“演示数据 · 非真实交易凭证”标识，不可作为收付款证明。</span>
+  </div>
+
+  <main class="workspace">
+    <aside class="editor" aria-label="演示数据编辑器">
+      <div class="editor-heading">
+        <div>
+          <p class="section-kicker">本地编辑</p>
+          <h2>演示数据</h2>
+        </div>
+        <span class="local-badge">不上传</span>
+      </div>
+
+      <form id="editorForm" novalidate>
+        <fieldset>
+          <legend>金额信息</legend>
+          <div class="field-grid two-columns">
+            <label class="field">
+              <span>收支方向</span>
+              <select id="direction" name="direction">
+                <option value="income">收入</option>
+                <option value="expense">支出</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>交易金额</span>
+              <input id="amount" name="amount" type="number" min="0" max="99999999" step="0.01" inputmode="decimal" required>
+            </label>
+          </div>
+          <label class="field">
+            <span>余额</span>
+            <input id="balance" name="balance" type="number" min="0" max="999999999" step="0.01" inputmode="decimal" required>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>交易信息</legend>
+          <div class="field-grid two-columns">
+            <label class="field">
+              <span>交易卡号</span>
+              <input id="cardNumber" name="cardNumber" type="text" maxlength="20" autocomplete="off" required>
+            </label>
+            <label class="field">
+              <span>交易账户</span>
+              <input id="account" name="account" type="text" maxlength="20" autocomplete="off" required>
+            </label>
+          </div>
+          <div class="field-grid two-columns">
+            <label class="field">
+              <span>交易户名</span>
+              <input id="accountName" name="accountName" type="text" maxlength="12" autocomplete="off" required>
+            </label>
+            <label class="field">
+              <span>业务摘要</span>
+              <input id="summary" name="summary" type="text" maxlength="8" required>
+            </label>
+          </div>
+          <label class="field">
+            <span>交易时间</span>
+            <input id="transactionTime" name="transactionTime" type="datetime-local" step="1" required>
+          </label>
+          <label class="field">
+            <span>交易场所</span>
+            <input id="venue" name="venue" type="text" maxlength="32" required>
+          </label>
+          <label class="field">
+            <span>分类</span>
+            <input id="category" name="category" type="text" maxlength="8" required>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>详情设置</legend>
+          <label class="switch-row" for="included">
+            <span>
+              <strong>计入收支</strong>
+              <small>仅改变演示页开关状态</small>
+            </span>
+            <input id="included" name="included" type="checkbox" role="switch">
+          </label>
+          <label class="field">
+            <span>备注 <small id="noteCount">0/50</small></span>
+            <textarea id="note" name="note" rows="3" maxlength="50" placeholder="点击写备注"></textarea>
+          </label>
+        </fieldset>
+      </form>
+      <p class="privacy-copy">数据只保留在当前页面，刷新后恢复默认值。请使用虚构信息，不要填写真实账户资料。</p>
+    </aside>
+
+    <section class="preview-panel" aria-label="收支详情预览">
+      <div class="preview-heading">
+        <div>
+          <p class="section-kicker">实时预览</p>
+          <h2>导出效果</h2>
+        </div>
+        <span>1060 × 2160 PNG</span>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <div class="receipt-viewport" id="receiptViewport">
+          <article class="receipt" id="receipt" aria-label="带演示水印的收支详情界面">
+            <nav class="receipt-nav" aria-label="演示导航栏">
+              <svg class="nav-back" aria-hidden="true" viewBox="0 0 32 32"><path d="m20 5-11 11 11 11"/></svg>
+              <h3>收支详情</h3>
+              <div class="nav-icons">
+                <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M9 20a11 11 0 0 1 19-7l2 3m0-7v7h-7M31 21a11 11 0 0 1-19 7l-2-3m0 7v-7h7"/></svg>
+                <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 6v19m0 0 7-7m-7 7-7-7M9 25v9h22v-9"/></svg>
+              </div>
+            </nav>
+
+            <div class="demo-strip">演示数据 · 非真实交易凭证</div>
+
+            <section class="amount-section">
+              <p class="amount income" id="previewAmount">+94.00</p>
+              <p class="balance">余额：<span id="previewBalance">395.59</span></p>
+            </section>
+
+            <section class="transaction-details" aria-label="交易信息">
+              <div class="detail-row"><span>交易卡号</span><strong id="previewCardNumber">0000****0000</strong></div>
+              <div class="detail-row"><span>交易账户</span><strong id="previewAccount">0000****0000</strong></div>
+              <div class="detail-row"><span>交易户名</span><strong id="previewAccountName">演示用户</strong></div>
+              <div class="detail-row"><span>交易时间</span><strong id="previewTime">2026-09-29 20:14:20</strong></div>
+              <div class="detail-row"><span>业务摘要</span><strong class="summary-text" id="previewSummary">退款</strong></div>
+              <div class="detail-row venue-row"><span>交易场所</span><strong id="previewVenue">演示商户-线上消费</strong></div>
+              <div class="detail-row"><span>交易金额</span><strong id="previewDetailAmount">94.00</strong></div>
+            </section>
+
+            <div class="view-all">查看全部 <span aria-hidden="true"></span></div>
+            <div class="receipt-divider"></div>
+
+            <section class="detail-settings">
+              <h4>详情设置 <span class="info-icon" aria-hidden="true">i</span></h4>
+              <div class="setting-row category-row">
+                <span>分类</span>
+                <div><span class="category-icon" aria-hidden="true"></span><strong id="previewCategory">工资福利</strong><span class="chevron" aria-hidden="true">›</span></div>
+              </div>
+              <div class="setting-row">
+                <span>不计入收支 <span class="info-icon small" aria-hidden="true">i</span></span>
+                <span class="receipt-switch" id="previewSwitch" aria-hidden="true"><i></i></span>
+              </div>
+              <div class="note-section">
+                <div class="note-label">备注 <span id="previewNoteCount">0/50</span></div>
+                <div class="note-content">
+                  <p id="previewNote">点击写备注</p>
+                  <span class="camera-box" aria-hidden="true">
+                    <svg viewBox="0 0 40 40"><path d="M7 13h7l2-4h8l2 4h7v20H7z"/><circle cx="20" cy="23" r="6"/></svg>
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <div class="diagonal-watermark" aria-hidden="true">演示数据 · 非真实交易凭证</div>
+            <footer class="receipt-footer">UI DESIGN DEMO · NOT A FINANCIAL DOCUMENT</footer>
+          </article>
+        </div>
+      </div>
+      <p class="preview-caption">导出的 PNG 与当前预览一致，并保留全部演示标识。</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 以使用数据编辑和图片导出功能。</noscript>
+</body>
+</html>
