@@ -82,7 +82,10 @@
           </div>
           <label class="field">
             <span>交易时间</span>
-            <input id="transactionTime" name="transactionTime" type="datetime-local" step="1" required>
+            <div class="time-fields">
+              <input id="transactionDate" type="date" required aria-label="交易日期">
+              <input id="transactionClock" type="time" step="1" required aria-label="交易时刻，可精确到秒">
+            </div>
           </label>
           <label class="field">
             <span>交易场所</span>
@@ -128,37 +131,36 @@
               <svg class="nav-back" aria-hidden="true" viewBox="0 0 32 32"><path d="m20 5-11 11 11 11"/></svg>
               <h3>收支详情</h3>
               <div class="nav-icons">
-                <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M9 20a11 11 0 0 1 19-7l2 3m0-7v7h-7M31 21a11 11 0 0 1-19 7l-2-3m0 7v-7h7"/></svg>
                 <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 6v19m0 0 7-7m-7 7-7-7M9 25v9h22v-9"/></svg>
               </div>
             </nav>
 
             <section class="amount-section">
-              <p class="amount income" id="previewAmount">+94.00</p>
-              <p class="balance">余额：<span id="previewBalance">395.59</span></p>
+              <p class="amount income" id="previewAmount">+3000.00</p>
+              <p class="balance">余额：<span id="previewBalance">3604.00</span></p>
             </section>
 
             <section class="transaction-details" aria-label="交易信息">
-              <div class="detail-row"><span>交易卡号</span><strong id="previewCardNumber">0000****0000</strong></div>
-              <div class="detail-row"><span>交易账户</span><strong id="previewAccount">0000****0000</strong></div>
-              <div class="detail-row"><span>交易户名</span><strong id="previewAccountName">演示用户</strong></div>
-              <div class="detail-row"><span>交易时间</span><strong id="previewTime">2026-09-29 20:14:20</strong></div>
-              <div class="detail-row"><span>业务摘要</span><strong class="summary-text" id="previewSummary">退款</strong></div>
-              <div class="detail-row venue-row"><span>交易场所</span><strong id="previewVenue">演示商户-线上消费</strong></div>
-              <div class="detail-row"><span>交易金额</span><strong id="previewDetailAmount">94.00</strong></div>
+              <div class="detail-row"><span>交易卡号</span><strong id="previewCardNumber">6222****4202</strong></div>
+              <div class="detail-row"><span>交易账户</span><strong id="previewAccount">1705****0707</strong></div>
+              <div class="detail-row"><span>交易户名</span><strong id="previewAccountName">卓亚菲</strong></div>
+              <div class="detail-row"><span>交易时间</span><strong id="previewTime">2026-08-15 09:20:47</strong></div>
+              <div class="detail-row"><span>业务摘要</span><strong class="summary-text" id="previewSummary">工资</strong></div>
+              <div class="detail-row"><span>交易场所</span><strong id="previewVenue">河北祥涵建筑工程有限公司</strong></div>
+              <div class="detail-row"><span>交易金额</span><strong id="previewDetailAmount">3000.00</strong></div>
             </section>
 
             <div class="view-all">查看全部 <span aria-hidden="true"></span></div>
             <div class="receipt-divider"></div>
 
             <section class="detail-settings">
-              <h4>详情设置 <span class="info-icon" aria-hidden="true">i</span></h4>
+              <h4>详情设置</h4>
               <div class="setting-row category-row">
                 <span>分类</span>
-                <div><span class="category-icon" aria-hidden="true"></span><strong id="previewCategory">工资福利</strong><span class="chevron" aria-hidden="true">›</span></div>
+                <div><strong id="previewCategory">工资福利</strong><span class="chevron" aria-hidden="true">›</span></div>
               </div>
               <div class="setting-row">
-                <span>不计入收支 <span class="info-icon small" aria-hidden="true">i</span></span>
+                <span>不计入收支</span>
                 <span class="receipt-switch" id="previewSwitch" aria-hidden="true"><i></i></span>
               </div>
               <div class="note-section">

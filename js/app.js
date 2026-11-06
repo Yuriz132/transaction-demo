@@ -2,14 +2,14 @@
 
 const DEFAULTS = Object.freeze({
   direction: "income",
-  amount: "94.00",
-  balance: "395.59",
-  cardNumber: "0000****0000",
-  account: "0000****0000",
-  accountName: "演示用户",
-  summary: "退款",
-  transactionTime: "2026-09-29T20:14:20",
-  venue: "演示商户-线上消费",
+  amount: "3000.00",
+  balance: "3604.00",
+  cardNumber: "6222****4202",
+  account: "1705****0707",
+  accountName: "卓亚菲",
+  summary: "工资",
+  transactionTime: "2026-08-15T09:20:47",
+  venue: "河北祥涵建筑工程有限公司",
   category: "工资福利",
   included: false,
   note: ""
@@ -30,7 +30,8 @@ function getElements() {
     "editorForm", "resetButton", "exportButton", "previewStage", "receiptViewport", "receipt",
     "previewAmount", "previewBalance", "previewCardNumber", "previewAccount", "previewAccountName",
     "previewTime", "previewSummary", "previewVenue", "previewDetailAmount", "previewCategory",
-    "previewSwitch", "previewNote", "previewNoteCount", "noteCount", "toast"
+    "previewSwitch", "previewNote", "previewNoteCount", "noteCount", "toast",
+    "transactionDate", "transactionClock"
   ].forEach((id) => { elements[id] = document.getElementById(id); });
 }
 
@@ -40,10 +41,22 @@ function formatMoney(value) {
   return Math.min(Math.abs(number), 999999999).toFixed(2);
 }
 
+function parseDateTime(value) {
+  const match = String(value || "").match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})(?::(\d{2}))?/);
+  if (!match) return { date: "", clock: "00:00:00" };
+  return { date: match[1], clock: `${match[2]}:${match[3] || "00"}` };
+}
+
+function joinDateTime(date, clock) {
+  if (!date) return "";
+  const time = clock.length === 5 ? `${clock}:00` : (clock || "00:00:00");
+  return `${date}T${time}`;
+}
+
 function formatTime(value) {
   if (!value) return "未设置时间";
-  const normalized = value.replace("T", " ");
-  return normalized.length === 16 ? `${normalized}:00` : normalized;
+  const { date, clock } = parseDateTime(value);
+  return date ? `${date} ${clock}` : "未设置时间";
 }
 
 function setText(id, value) {
@@ -74,6 +87,11 @@ function render() {
 
 function readField(event) {
   const target = event.target;
+  if (target.id === "transactionDate" || target.id === "transactionClock") {
+    state.transactionTime = joinDateTime(elements.transactionDate.value, elements.transactionClock.value);
+    render();
+    return;
+  }
   if (!target.name || !(target.name in state)) return;
   state[target.name] = target.type === "checkbox" ? target.checked : target.value;
   render();
@@ -81,10 +99,14 @@ function readField(event) {
 
 function syncForm() {
   fieldIds.forEach((id) => {
+    if (id === "transactionTime") return;
     const field = elements[id];
     if (field.type === "checkbox") field.checked = state[id];
     else field.value = state[id];
   });
+  const parsed = parseDateTime(state.transactionTime);
+  elements.transactionDate.value = parsed.date;
+  elements.transactionClock.value = parsed.clock;
   render();
 }
 
@@ -186,9 +208,6 @@ function drawReceipt(context) {
   context.beginPath();
   context.moveTo(36, 25); context.lineTo(25, 40); context.lineTo(36, 55); context.stroke();
   context.beginPath();
-  context.arc(407, 40, 12, Math.PI * 0.8, Math.PI * 2.15); context.stroke();
-  context.beginPath(); context.moveTo(396, 22); context.lineTo(395, 31); context.lineTo(404, 29); context.stroke();
-  context.beginPath();
   context.moveTo(474, 24); context.lineTo(474, 46);
   context.moveTo(466, 38); context.lineTo(474, 46); context.lineTo(482, 38);
   context.moveTo(461, 48); context.lineTo(461, 58); context.lineTo(489, 58); context.lineTo(489, 48); context.stroke();
@@ -209,79 +228,59 @@ function drawReceipt(context) {
     ["交易账户", state.account || "未填写"],
     ["交易户名", state.accountName || "未填写"],
     ["交易时间", formatTime(state.transactionTime)],
-    ["业务摘要", state.summary || "未填写"]
+    ["业务摘要", state.summary || "未填写"],
+    ["交易场所", state.venue || "未填写"],
+    ["交易金额", formatMoney(state.amount)]
   ];
   rows.forEach(([label, value], index) => {
     const baseline = 227 + index * 47;
+    const color = index === 4 ? "#5d8793" : "#333333";
     drawText(context, label, 14, baseline, { color: "#777777" });
-    drawText(context, value, 516, baseline, { align: "right", color: index === 4 ? "#5d8793" : "#333333", maxWidth: 370 });
+    drawText(context, value, 516, baseline, { align: "right", color, maxWidth: 370 });
   });
 
-  drawText(context, "交易场所", 14, 471, { color: "#777777" });
-  context.save();
-  useFont(context, 21);
-  const venueLines = wrapLines(context, state.venue || "未填写", 375, 2);
-  context.restore();
-  venueLines.forEach((line, index) => {
-    drawText(context, line, 516, 462 + index * 26, { align: "right" });
-  });
-  drawText(context, "交易金额", 14, 541, { color: "#777777" });
-  drawText(context, formatMoney(state.amount), 516, 541, { align: "right" });
-
-  drawText(context, "查看全部", 250, 605, { size: 22, align: "center", color: "#888888" });
+  drawText(context, "查看全部", 250, 573, { size: 22, align: "center", color: "#888888" });
   context.fillStyle = "#aaaaaa";
-  context.beginPath(); context.moveTo(294, 595); context.lineTo(304, 595); context.lineTo(299, 602); context.closePath(); context.fill();
+  context.beginPath(); context.moveTo(294, 563); context.lineTo(304, 563); context.lineTo(299, 570); context.closePath(); context.fill();
   context.fillStyle = "#f4f4f4";
-  context.fillRect(0, 632, 530, 12);
+  context.fillRect(0, 600, 530, 12);
 
   // 详情设置
-  drawText(context, "详情设置", 21, 690, { size: 25, weight: 500 });
-  context.save();
-  context.strokeStyle = "#78959d"; context.lineWidth = 1.5;
-  context.beginPath(); context.arc(127, 682, 10, 0, Math.PI * 2); context.stroke();
-  context.restore();
-  drawText(context, "i", 127, 687, { size: 14, weight: 700, family: "arial", align: "center", color: "#78959d" });
+  drawText(context, "详情设置", 21, 658, { size: 25, weight: 500 });
 
-  drawText(context, "分类", 21, 776, { size: 22, color: "#888888" });
+  drawText(context, "分类", 21, 744, { size: 22, color: "#888888" });
   const categoryText = state.category || "未分类";
-  context.save();
-  useFont(context, 22);
-  const categoryWidth = Math.min(context.measureText(categoryText).width, 150);
-  const categoryIconX = 466 - categoryWidth - 40;
-  context.strokeStyle = "#bf8989"; context.lineWidth = 1.5;
-  context.strokeRect(categoryIconX, 751, 27, 27); context.strokeRect(categoryIconX + 6, 757, 15, 15);
-  context.restore();
-  drawText(context, categoryText, 466, 776, { size: 22, align: "right", color: "#444444", maxWidth: 150 });
-  drawText(context, "›", 500, 778, { size: 32, family: "arial", align: "center", color: "#c6c6c6" });
-  drawLine(context, 21, 799, 509, 799);
+  drawText(context, categoryText, 466, 744, { size: 22, align: "right", color: "#444444", maxWidth: 180 });
+  drawText(context, "›", 500, 746, { size: 32, family: "arial", align: "center", color: "#c6c6c6" });
+  drawLine(context, 21, 767, 509, 767);
 
-  drawText(context, "不计入收支", 21, 861, { size: 22, color: "#888888" });
+  drawText(context, "不计入收支", 21, 829, { size: 22, color: "#888888" });
   context.save();
-  const switchX = state.included ? 441 : 465;
-  context.fillStyle = state.included ? "#ffffff" : "#fafafa";
-  context.strokeStyle = state.included ? "#dbaaa7" : "#e5e5e5";
-  if (state.included) context.fillStyle = "#f6e4e3";
-  context.beginPath(); context.roundRect(441, 820, 68, 42, 22); context.fill(); context.stroke();
+  const switchOn = !state.included;
+  const switchX = switchOn ? 465 : 441;
+  context.fillStyle = switchOn ? "#f6e4e3" : "#fafafa";
+  context.strokeStyle = switchOn ? "#dbaaa7" : "#e5e5e5";
+  context.beginPath(); context.roundRect(441, 788, 68, 42, 22); context.fill(); context.stroke();
   context.shadowColor = "rgba(0,0,0,0.16)"; context.shadowBlur = 6; context.shadowOffsetY = 2;
   context.fillStyle = "#ffffff";
-  context.beginPath(); context.arc(switchX + 19, 841, 17, 0, Math.PI * 2); context.fill();
+  context.beginPath(); context.arc(switchX + 19, 809, 17, 0, Math.PI * 2); context.fill();
   context.restore();
-  drawLine(context, 21, 884, 509, 884);
+  drawLine(context, 21, 852, 509, 852);
 
-  drawText(context, "备注", 21, 931, { size: 20, color: "#888888" });
-  drawText(context, `${state.note.length}/50`, 68, 931, { size: 13, color: "#aaaaaa" });
+  drawText(context, "备注", 21, 899, { size: 20, color: "#888888" });
+  drawText(context, `${state.note.length}/50`, 68, 899, { size: 13, color: "#aaaaaa" });
   const note = state.note || "点击写备注";
   context.save();
   useFont(context, 20);
   const noteLines = wrapLines(context, note, 330, 2);
   context.restore();
-  noteLines.forEach((line, index) => drawText(context, line, 21, 970 + index * 27, { size: 20, color: state.note ? "#777777" : "#aaaaaa" }));
+  noteLines.forEach((line, index) => drawText(context, line, 21, 938 + index * 27, { size: 20, color: state.note ? "#777777" : "#aaaaaa" }));
   context.save();
-  context.strokeStyle = "#e2e2e2"; context.setLineDash([4, 3]); context.strokeRect(437, 948, 66, 66);
+  context.strokeStyle = "#e2e2e2"; context.setLineDash([4, 3]); context.strokeRect(437, 916, 66, 66);
   context.setLineDash([]); context.strokeStyle = "#999999"; context.lineWidth = 3;
-  context.strokeRect(449, 968, 42, 28);
-  context.beginPath(); context.moveTo(457, 968); context.lineTo(461, 961); context.lineTo(475, 961); context.lineTo(479, 968); context.stroke();
-  context.beginPath(); context.arc(470, 982, 8, 0, Math.PI * 2); context.stroke();
+  context.strokeRect(449, 936, 42, 28);
+  context.beginPath(); context.moveTo(457, 936); context.lineTo(461, 929); context.lineTo(475, 929); context.lineTo(479, 936); context.stroke();
+  context.beginPath(); context.arc(470, 950, 8, 0, Math.PI * 2); context.stroke();
   context.restore();
 }
 
