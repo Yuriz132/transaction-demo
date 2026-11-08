@@ -208,6 +208,16 @@ function drawReceipt(context) {
   context.beginPath();
   context.moveTo(36, 25); context.lineTo(25, 40); context.lineTo(36, 55); context.stroke();
   context.beginPath();
+  context.arc(407, 32, 10, Math.PI * 1.15, Math.PI * 1.85);
+  context.stroke();
+  context.beginPath();
+  context.arc(407, 48, 10, Math.PI * 0.15, Math.PI * 0.85);
+  context.stroke();
+  context.beginPath();
+  context.moveTo(396, 38); context.lineTo(396, 44);
+  context.moveTo(418, 38); context.lineTo(418, 44);
+  context.stroke();
+  context.beginPath();
   context.moveTo(474, 24); context.lineTo(474, 46);
   context.moveTo(466, 38); context.lineTo(474, 46); context.lineTo(482, 38);
   context.moveTo(461, 48); context.lineTo(461, 58); context.lineTo(489, 58); context.lineTo(489, 48); context.stroke();
